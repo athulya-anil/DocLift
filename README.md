@@ -1,14 +1,14 @@
 # DocLift: Causal Personalization & Contextual Bandit System
 
-**Optimize document UX actions using causal uplift modeling + online reinforcement learning.**
+**Optimize product page UX actions using causal uplift modeling + online reinforcement learning.**
 
-DocLift combines offline causal inference with online contextual bandits to personalize document experiences. The system learns which UX interventions (summaries, highlights, CTAs, etc.) work best for different users and documents.
+DocLift combines offline causal inference with online contextual bandits to personalize product page experiences. The system learns which UX interventions (summaries, highlights, CTAs, etc.) work best for different users and pages.
 
 ---
 
 ## 🎯 Overview
 
-**Problem**: How do we personalize document UX to maximize engagement?
+**Problem**: How do we personalize product page UX to maximize engagement?
 
 **Solution**: 
 1. **Offline Phase**: Use causal uplift models (T-learner, X-learner) to estimate heterogeneous treatment effects from logged data
@@ -88,12 +88,12 @@ This will:
 
 **Algorithms**:
 - **LinUCB**: Linear model with upper confidence bound exploration
-  - UCB(x,a) = θ̂ₐᵀx + α√(xᵀAₐ⁻¹x)
-  - Theoretical regret: O(√T)
+-   UCB(x,a) = θ̂ₐᵀx + α√(xᵀAₐ⁻¹x)
+-   Theoretical regret: O(√T)
   
 - **Thompson Sampling**: Bayesian posterior sampling
-  - Sample θ̃ₐ ~ N(μₐ, Σₐ), choose argmax θ̃ₐᵀx
-  - Probability matching: explores proportional to P(a is optimal)
+-   Sample θ̃ₐ ~ N(μₐ, Σₐ), choose argmax θ̃ₐᵀx
+-   Probability matching: explores proportional to P(a is optimal)
 
 **Exploration-Exploitation Tradeoff**:
 - LinUCB: α parameter controls exploration intensity
@@ -157,7 +157,7 @@ n_rounds: 5000  # Online learning rounds
 
 ### Context Features (x)
 - **User**: device type, session count, user segment
-- **Document**: doc type, length, complexity
+- **Page/Product**: category, price range, description length
 - **Behavioral**: scroll depth, time-on-page, referrer
 - **Temporal**: time of day, day of week
 
@@ -170,7 +170,7 @@ n_rounds: 5000  # Online learning rounds
 6. Control (no intervention)
 
 ### Reward (r)
-Binary engagement: 1 if user completes desired action, 0 otherwise
+Binary engagement: 1 if user completes desired action (e.g., add to cart, sign up), 0 otherwise
 
 ---
 
